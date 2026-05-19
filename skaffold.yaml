@@ -1,0 +1,45 @@
+apiVersion: skaffold/v4beta1
+kind: Config
+metadata:
+  name: ggj-pro-social
+build:
+  artifacts:
+    - image: ggj-user-service
+      context: ggj-user-service
+      docker:
+        dockerfile: Dockerfile
+    - image: ggj-connection-service
+      context: ggj-connection-service
+      docker:
+        dockerfile: Dockerfile
+    - image: ggj-content-service
+      context: ggj-content-service
+      docker:
+        dockerfile: Dockerfile
+    - image: ggj-feed-service
+      context: ggj-feed-service
+      docker:
+        dockerfile: Dockerfile
+    - image: ggj-notification-service
+      context: ggj-notification-service
+      docker:
+        dockerfile: Dockerfile
+    - image: ggj-api-gateway
+      context: ggj-api-gateway
+      docker:
+        dockerfile: Dockerfile
+    - image: ggj-web-frontend
+      context: ggj-web-frontend
+      docker:
+        dockerfile: Dockerfile
+manifests:
+  rawYaml:
+    - ggj-user-service/k8s/*.yaml
+    - ggj-connection-service/k8s/*.yaml
+    - ggj-content-service/k8s/*.yaml
+    - ggj-feed-service/k8s/*.yaml
+    - ggj-notification-service/k8s/*.yaml
+    - ggj-api-gateway/k8s/*.yaml
+    - ggj-web-frontend/k8s/*.yaml
+deploy:
+  kubectl: {}
